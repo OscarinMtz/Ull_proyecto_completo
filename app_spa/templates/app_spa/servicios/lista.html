@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">📦 Lista de Servicios</h3>
+                <a href="{% url 'servicio_agregar' %}" class="btn btn-light">
+                    ➕ Agregar Servicio
+                </a>
+            </div>
+            <div class="card-body">
+                {% if servicios %}
+                <div class="row">
+                    {% for servicio in servicios %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 card-hover shadow">
+                            {% if servicio.imagen %}
+                                <img src="{{ servicio.imagen.url }}" class="card-img-top servicio-img" alt="{{ servicio.nombre }}">
+                            {% else %}
+                                <div class="servicio-img bg-secondary d-flex align-items-center justify-content-center">
+                                    <span class="text-white fs-1">📦</span>
+                                </div>
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ servicio.nombre }}</h5>
+                                <p class="card-text">{{ servicio.descripcion|truncatewords:20 }}</p>
+                                
+                                <div class="mb-2">
+                                    <span class="badge bg-primary">{{ servicio.tipo_servicio }}</span>
+                                    <span class="badge bg-secondary">{{ servicio.duracion }} min</span>
+                                </div>
+                                <p class="fw-bold text-success fs-5">${{ servicio.precio }}</p>
+                                
+                                <!-- Empleados asignados -->
+                                <div class="mt-3">
+                                    <h6 class="text-muted">👥 Empleados:</h6>
+                                    {% if servicio.empleados.all %}
+                                        <div class="d-flex flex-wrap gap-1">
+                                            {% for empleado in servicio.empleados.all %}
+                                                <span class="badge bg-info">{{ empleado.nombre }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% else %}
+                                        <small class="text-muted">No hay empleados asignados</small>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Productos utilizados -->
+                                <div class="mt-2">
+                                    <h6 class="text-muted">📦 Productos:</h6>
+                                    {% if servicio.productos_utilizados.all %}
+                                        <div class="d-flex flex-wrap gap-1">
+                                            {% for producto in servicio.productos_utilizados.all %}
+                                                <span class="badge bg-warning text-dark">{{ producto.nombre }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% else %}
+                                        <small class="text-muted">No hay productos asignados</small>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Clientes asignados -->
+                                <div class="mt-2">
+                                    <h6 class="text-muted">👨‍💼 Clientes:</h6>
+                                    {% if servicio.clientes.all %}
+                                        <small class="text-success">{{ servicio.clientes.count }} cliente(s)</small>
+                                    {% else %}
+                                        <small class="text-muted">No hay clientes</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="d-grid gap-2">
+                                    <a href="{% url 'servicio_editar' servicio.id_servicios %}" class="btn btn-warning btn-sm">✏️ Editar</a>
+                                    <a href="{% url 'servicio_eliminar' servicio.id_servicios %}" class="btn btn-danger btn-sm">🗑️ Eliminar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <h4>No hay servicios registrados</h4>
+                    <p>¡Comienza agregando el primer servicio!</p>
+                    <a href="{% url 'servicio_agregar' %}" class="btn btn-primary">
+                        ➕ Agregar Primer Servicio
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="text-center mb-0">👁️ Detalle del Servicio</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-4 text-center">
+                        {% if servicio.imagen %}
+                            <img src="{{ servicio.imagen.url }}" class="img-fluid rounded shadow" style="max-height: 250px;">
+                        {% else %}
+                            <div class="bg-secondary rounded d-flex align-items-center justify-content-center" style="height: 250px;">
+                                <span class="text-white fs-1">📦</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <h2>{{ servicio.nombre }}</h2>
+                        <p class="text-muted fs-5">{{ servicio.descripcion }}</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <p><strong>Precio:</strong> <span class="text-success fs-4">${{ servicio.precio }}</span></p>
+                                <p><strong>Duración:</strong> <span class="badge bg-secondary fs-6">{{ servicio.duracion }} minutos</span></p>
+                                <p><strong>Tipo:</strong> <span class="badge bg-primary fs-6">{{ servicio.tipo_servicio }}</span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Empleados:</strong> <span class="badge bg-success fs-6">{{ servicio.empleados.count }}</span></p>
+                                <p><strong>Clientes:</strong> <span class="badge bg-info fs-6">{{ servicio.clientes.count }}</span></p>
+                                <p><strong>Productos:</strong> <span class="badge bg-warning fs-6">{{ servicio.productos_utilizados.count }}</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <!-- Empleados asignados -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">👥 Empleados Asignados</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if servicio.empleados.all %}
+                                <div class="list-group">
+                                    {% for empleado in servicio.empleados.all %}
+                                    <div class="list-group-item">
+                                        <h6 class="mb-1">{{ empleado.nombre }} {{ empleado.apellido }}</h6>
+                                        <small class="text-muted">
+                                            <strong>Cargo:</strong> {{ empleado.cargo }}<br>
+                                            <strong>Especialidad:</strong> {{ empleado.especialidad }}<br>
+                                            <strong>Teléfono:</strong> {{ empleado.telefono }}
+                                        </small>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center">No hay empleados asignados a este servicio.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Productos utilizados -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">📦 Productos Utilizados</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if servicio.productos_utilizados.all %}
+                                <div class="list-group">
+                                    {% for producto in servicio.productos_utilizados.all %}
+                                    <div class="list-group-item">
+                                        <h6 class="mb-1">{{ producto.nombre }}</h6>
+                                        <small class="text-muted">
+                                            <strong>Precio:</strong> ${{ producto.precio }} • 
+                                            <strong>Stock:</strong> {{ producto.stock }}<br>
+                                            <strong>Proveedor:</strong> {{ producto.proveedor.nombre_empresa }}<br>
+                                            <span class="badge bg-secondary">{{ producto.get_tipo_producto_display }}</span>
+                                        </small>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center">No hay productos asignados a este servicio.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clientes que contrataron este servicio -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">👨‍💼 Clientes que Contrataron este Servicio</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if servicio.clientes.all %}
+                                <div class="row">
+                                    {% for cliente in servicio.clientes.all %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card border-info">
+                                            <div class="card-body">
+                                                <h6 class="card-title">{{ cliente.nombre }} {{ cliente.apellido }}</h6>
+                                                <p class="card-text mb-1">
+                                                    <small class="text-muted">
+                                                        📧 {{ cliente.email }}<br>
+                                                        📞 {{ cliente.telefono }}<br>
+                                                        📅 {{ cliente.fecha_registro }}
+                                                    </small>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center">No hay clientes que hayan contratado este servicio.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'servicios_lista' %}" class="btn btn-secondary">⬅️ Volver a la lista</a>
+                    <a href="{% url 'servicio_editar' servicio.id_servicios %}" class="btn btn-warning">✏️ Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">👥 Lista de Empleados</h3>
+                <a href="{% url 'empleado_agregar' %}" class="btn btn-light">
+                    ➕ Agregar Empleado
+                </a>
+            </div>
+            <div class="card-body">
+                {% if empleados %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Especialidad</th>
+                                <th>Teléfono</th>
+                                <th>Cargo</th>
+                                <th>Servicio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for empleado in empleados %}
+                            <tr>
+                                <td><strong>{{ empleado.id_empleados }}</strong></td>
+                                <td>{{ empleado.nombre }}</td>
+                                <td>{{ empleado.apellido }}</td>
+                                <td>{{ empleado.especialidad }}</td>
+                                <td>{{ empleado.telefono }}</td>
+                                <td>{{ empleado.cargo }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ empleado.servicio.nombre }}</span>
+                                    <br>
+                                    <small class="text-muted">${{ empleado.servicio.precio }} • {{ empleado.servicio.duracion }}min</small>
+                                </td>
+                                <td>
+                                    <a href="{% url 'empleado_editar' empleado.id_empleados %}" class="btn btn-warning btn-sm">✏️ Editar</a>
+                                    <a href="{% url 'empleado_eliminar' empleado.id_empleados %}" class="btn btn-danger btn-sm">🗑️ Eliminar</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <h4>No hay empleados registrados</h4>
+                    <p>¡Comienza agregando el primer empleado!</p>
+                    <a href="{% url 'empleado_agregar' %}" class="btn btn-success">
+                        ➕ Agregar Primer Empleado
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

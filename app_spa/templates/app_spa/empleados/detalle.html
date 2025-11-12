@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3 class="text-center mb-0">👁️ Detalle del Empleado</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>{{ empleado.nombre }} {{ empleado.apellido }}</h2>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5>Información Personal</h5>
+                                <p><strong>Especialidad:</strong> {{ empleado.especialidad }}</p>
+                                <p><strong>Teléfono:</strong> {{ empleado.telefono }}</p>
+                                <p><strong>Cargo:</strong> {{ empleado.cargo }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Servicio Asignado</h5>
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ empleado.servicio.nombre }}</h6>
+                                        <p class="card-text mb-1">
+                                            <small class="text-muted">
+                                                <strong>Precio:</strong> ${{ empleado.servicio.precio }}<br>
+                                                <strong>Duración:</strong> {{ empleado.servicio.duracion }}min<br>
+                                                <strong>Tipo:</strong> {{ empleado.servicio.tipo_servicio }}
+                                            </small>
+                                        </p>
+                                        {% if empleado.servicio.descripcion %}
+                                        <p class="card-text mt-2">
+                                            <small>{{ empleado.servicio.descripcion|truncatewords:20 }}</small>
+                                        </p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información del servicio -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">📦 Información del Servicio</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Descripción completa:</strong><br>
+                                        {{ empleado.servicio.descripcion|default:"No hay descripción disponible." }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Productos utilizados:</strong></p>
+                                        {% if empleado.servicio.productos_utilizados.all %}
+                                        <div class="d-flex flex-wrap gap-1">
+                                            {% for producto in empleado.servicio.productos_utilizados.all %}
+                                            <span class="badge bg-warning text-dark">{{ producto.nombre }}</span>
+                                            {% endfor %}
+                                        </div>
+                                        {% else %}
+                                        <p class="text-muted">No hay productos asignados</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'empleados_lista' %}" class="btn btn-secondary">⬅️ Volver a la lista</a>
+                    <a href="{% url 'empleado_editar' empleado.id_empleados %}" class="btn btn-warning">✏️ Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h3 class="text-center mb-0">🗑️ Eliminar Proveedor</h3>
+            </div>
+            <div class="card-body text-center">
+                <div class="alert alert-warning">
+                    <h4>¿Estás seguro de que deseas eliminar este proveedor?</h4>
+                    <p><strong>{{ proveedor.nombre_empresa }}</strong></p>
+                    <p><strong>Contacto:</strong> {{ proveedor.contacto }}</p>
+                    <p><strong>Teléfono:</strong> {{ proveedor.telefono }}</p>
+                    <p><strong>Email:</strong> {{ proveedor.email }}</p>
+                    <p><strong>Especialidad:</strong> {{ proveedor.especialidad }}</p>
+                    
+                    {% if proveedor.productos.all %}
+                    <p class="text-danger mt-3">
+                        ⚠️ <strong>Advertencia:</strong> Este proveedor tiene {{ proveedor.productos.count }} producto(s) registrado(s).
+                        También se eliminarán esos productos.
+                    </p>
+                    {% endif %}
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <button type="submit" class="btn btn-danger">✅ Sí, Eliminar</button>
+                        <a href="{% url 'proveedores_lista' %}" class="btn btn-secondary">❌ Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

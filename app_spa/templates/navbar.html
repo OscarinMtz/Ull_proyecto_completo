@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'inicio' %}">
+            🏢 Sistema SPA Completo
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'inicio' %}">🏠 Inicio</a>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        📦 Servicios
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'servicios_lista' %}">📋 Ver Servicios</a></li>
+                        <li><a class="dropdown-item" href="{% url 'servicio_agregar' %}">➕ Agregar Servicio</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        👥 Empleados
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'empleados_lista' %}">📋 Ver Empleados</a></li>
+                        <li><a class="dropdown-item" href="{% url 'empleado_agregar' %}">➕ Agregar Empleado</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        👨‍💼 Clientes
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'clientes_lista' %}">📋 Ver Clientes</a></li>
+                        <li><a class="dropdown-item" href="{% url 'cliente_agregar' %}">➕ Agregar Cliente</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        🚚 Proveedores
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'proveedores_lista' %}">📋 Ver Proveedores</a></li>
+                        <li><a class="dropdown-item" href="{% url 'proveedor_agregar' %}">➕ Agregar Proveedor</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        📦 Productos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'productos_lista' %}">📋 Ver Productos</a></li>
+                        <li><a class="dropdown-item" href="{% url 'producto_agregar' %}">➕ Agregar Producto</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/" target="_blank">⚙️ Admin</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

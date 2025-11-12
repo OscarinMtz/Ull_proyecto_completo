@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Hero Section -->
+        <div class="card card-custom shadow-lg mb-5">
+            <div class="card-body text-center py-5">
+                <h1 class="display-4 fw-bold">🏢 Sistema SPA Completo</h1>
+                <p class="lead fs-4">Gestión Integral de Servicios, Proveedores y Productos</p>
+                <div class="row mt-4">
+                    <div class="col-md-8 mx-auto">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="SPA Center" 
+                             class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="row mb-5">
+            <div class="col-md-2 mb-3">
+                <div class="card bg-primary text-white text-center shadow stats-card">
+                    <div class="card-body py-3">
+                        <div class="h2 fw-bold">{{ total_servicios }}</div>
+                        <h6 class="mb-0">📦 Servicios</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card bg-success text-white text-center shadow stats-card">
+                    <div class="card-body py-3">
+                        <div class="h2 fw-bold">{{ total_empleados }}</div>
+                        <h6 class="mb-0">👥 Empleados</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card bg-info text-white text-center shadow stats-card">
+                    <div class="card-body py-3">
+                        <div class="h2 fw-bold">{{ total_clientes }}</div>
+                        <h6 class="mb-0">👨‍💼 Clientes</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card bg-warning text-dark text-center shadow stats-card">
+                    <div class="card-body py-3">
+                        <div class="h2 fw-bold">{{ total_proveedores }}</div>
+                        <h6 class="mb-0">🚚 Proveedores</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card bg-danger text-white text-center shadow stats-card">
+                    <div class="card-body py-3">
+                        <div class="h2 fw-bold">{{ total_productos }}</div>
+                        <h6 class="mb-0">📦 Productos</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card bg-dark text-white text-center shadow stats-card">
+                    <div class="card-body py-3">
+                        <div class="h2 fw-bold">{{ total_servicios|add:total_empleados|add:total_clientes|add:total_proveedores|add:total_productos }}</div>
+                        <h6 class="mb-0">📊 Total</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulos del Sistema -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card bg-light h-100 card-hover shadow">
+                    <div class="card-body text-center">
+                        <h4 class="text-primary">📦 Servicios</h4>
+                        <p>Gestión de tratamientos y servicios del spa</p>
+                        <div class="mt-3">
+                            <a href="{% url 'servicios_lista' %}" class="btn btn-primary btn-sm me-1">📋 Ver Todos</a>
+                            <a href="{% url 'servicio_agregar' %}" class="btn btn-outline-primary btn-sm">➕ Agregar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card bg-light h-100 card-hover shadow">
+                    <div class="card-body text-center">
+                        <h4 class="text-success">👥 Empleados</h4>
+                        <p>Administración del personal especializado</p>
+                        <div class="mt-3">
+                            <a href="{% url 'empleados_lista' %}" class="btn btn-success btn-sm me-1">📋 Ver Todos</a>
+                            <a href="{% url 'empleado_agregar' %}" class="btn btn-outline-success btn-sm">➕ Agregar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card bg-light h-100 card-hover shadow">
+                    <div class="card-body text-center">
+                        <h4 class="text-info">👨‍💼 Clientes</h4>
+                        <p>Gestión de clientes y sus preferencias</p>
+                        <div class="mt-3">
+                            <a href="{% url 'clientes_lista' %}" class="btn btn-info btn-sm me-1">📋 Ver Todos</a>
+                            <a href="{% url 'cliente_agregar' %}" class="btn btn-outline-info btn-sm">➕ Agregar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="card bg-light h-100 card-hover shadow">
+                    <div class="card-body text-center">
+                        <h4 class="text-warning">🚚 Proveedores</h4>
+                        <p>Gestión de proveedores y sus productos</p>
+                        <div class="mt-3">
+                            <a href="{% url 'proveedores_lista' %}" class="btn btn-warning btn-sm me-1">📋 Ver Todos</a>
+                            <a href="{% url 'proveedor_agregar' %}" class="btn btn-outline-warning btn-sm">➕ Agregar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card bg-light h-100 card-hover shadow">
+                    <div class="card-body text-center">
+                        <h4 class="text-danger">📦 Productos</h4>
+                        <p>Inventario de productos y relaciones</p>
+                        <div class="mt-3">
+                            <a href="{% url 'productos_lista' %}" class="btn btn-danger btn-sm me-1">📋 Ver Todos</a>
+                            <a href="{% url 'producto_agregar' %}" class="btn btn-outline-danger btn-sm">➕ Agregar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Últimos Registros -->
+        <div class="row">
+            <!-- Últimos Servicios -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">🌟 Últimos Servicios</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if ultimos_servicios %}
+                            {% for servicio in ultimos_servicios %}
+                            <div class="d-flex align-items-center mb-3">
+                                {% if servicio.imagen %}
+                                    <img src="{{ servicio.imagen.url }}" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-secondary rounded me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <span class="text-white">📦</span>
+                                    </div>
+                                {% endif %}
+                                <div>
+                                    <h6 class="mb-0">{{ servicio.nombre }}</h6>
+                                    <small class="text-muted">${{ servicio.precio }} • {{ servicio.duracion }}min</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted text-center">No hay servicios registrados</p>
+                        {% endif %}
+                        <div class="text-center mt-3">
+                            <a href="{% url 'servicios_lista' %}" class="btn btn-outline-primary btn-sm">Ver todos los servicios</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Últimos Productos -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow h-100">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">📦 Últimos Productos</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if ultimos_productos %}
+                            {% for producto in ultimos_productos %}
+                            <div class="mb-3 p-2 border rounded">
+                                <h6 class="mb-1">{{ producto.nombre }}</h6>
+                                <small class="text-muted">
+                                    <strong>Proveedor:</strong> {{ producto.proveedor.nombre_empresa }}<br>
+                                    <strong>Precio:</strong> ${{ producto.precio }} • 
+                                    <strong>Stock:</strong> {{ producto.stock }}<br>
+                                    <span class="badge bg-secondary">{{ producto.get_tipo_producto_display }}</span>
+                                </small>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted text-center">No hay productos registrados</p>
+                        {% endif %}
+                        <div class="text-center mt-3">
+                            <a href="{% url 'productos_lista' %}" class="btn btn-outline-danger btn-sm">Ver todos los productos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Últimos Proveedores -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow h-100">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">🚚 Últimos Proveedores</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if ultimos_proveedores %}
+                            {% for proveedor in ultimos_proveedores %}
+                            <div class="mb-3 p-2 border rounded">
+                                <h6 class="mb-1">{{ proveedor.nombre_empresa }}</h6>
+                                <small class="text-muted">
+                                    <strong>Contacto:</strong> {{ proveedor.contacto }}<br>
+                                    <strong>Teléfono:</strong> {{ proveedor.telefono }}<br>
+                                    <strong>Especialidad:</strong> {{ proveedor.especialidad }}
+                                </small>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted text-center">No hay proveedores registrados</p>
+                        {% endif %}
+                        <div class="text-center mt-3">
+                            <a href="{% url 'proveedores_lista' %}" class="btn btn-outline-warning btn-sm">Ver todos los proveedores</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones Rápidas -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">⚡ Acciones Rápidas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-2 mb-2">
+                                <a href="{% url 'servicio_agregar' %}" class="btn btn-primary w-100">
+                                    📦<br>Nuevo Servicio
+                                </a>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <a href="{% url 'empleado_agregar' %}" class="btn btn-success w-100">
+                                    👥<br>Nuevo Empleado
+                                </a>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <a href="{% url 'cliente_agregar' %}" class="btn btn-info w-100">
+                                    👨‍💼<br>Nuevo Cliente
+                                </a>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <a href="{% url 'proveedor_agregar' %}" class="btn btn-warning w-100">
+                                    🚚<br>Nuevo Proveedor
+                                </a>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <a href="{% url 'producto_agregar' %}" class="btn btn-danger w-100">
+                                    📦<br>Nuevo Producto
+                                </a>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <a href="/admin/" class="btn btn-secondary w-100" target="_blank">
+                                    ⚙️<br>Administrar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

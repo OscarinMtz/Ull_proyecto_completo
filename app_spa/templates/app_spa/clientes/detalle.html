@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h3 class="text-center mb-0">👁️ Detalle del Cliente</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>{{ cliente.nombre }} {{ cliente.apellido }}</h2>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5>Información de Contacto</h5>
+                                <p><strong>Email:</strong> {{ cliente.email }}</p>
+                                <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+                                <p><strong>Fecha de Registro:</strong> {{ cliente.fecha_registro }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Preferencias y Salud</h5>
+                                {% if cliente.alergias %}
+                                <p><strong>Alergias:</strong> {{ cliente.alergias }}</p>
+                                {% else %}
+                                <p><strong>Alergias:</strong> <span class="text-muted">No registradas</span></p>
+                                {% endif %}
+                                
+                                {% if cliente.preferencias %}
+                                <p><strong>Preferencias:</strong> {{ cliente.preferencias }}</p>
+                                {% else %}
+                                <p><strong>Preferencias:</strong> <span class="text-muted">No registradas</span></p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <!-- Servicios contratados -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">📦 Servicios Contratados ({{ cliente.servicios.count }})</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if cliente.servicios.all %}
+                                <div class="list-group">
+                                    {% for servicio in cliente.servicios.all %}
+                                    <div class="list-group-item">
+                                        <h6 class="mb-1">{{ servicio.nombre }}</h6>
+                                        <small class="text-muted">
+                                            <strong>Precio:</strong> ${{ servicio.precio }} • 
+                                            <strong>Duración:</strong> {{ servicio.duracion }}min<br>
+                                            <strong>Tipo:</strong> {{ servicio.tipo_servicio }}
+                                        </small>
+                                        <div class="mt-2">
+                                            <small><strong>Empleados:</strong></small>
+                                            <div class="d-flex flex-wrap gap-1 mt-1">
+                                                {% for empleado in servicio.empleados.all %}
+                                                <span class="badge bg-info">{{ empleado.nombre }}</span>
+                                                {% empty %}
+                                                <span class="badge bg-secondary">Sin empleados</span>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center">El cliente no ha contratado ningún servicio.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Productos de interés -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">📦 Productos de Interés ({{ cliente.productos_interes.count }})</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if cliente.productos_interes.all %}
+                                <div class="list-group">
+                                    {% for producto in cliente.productos_interes.all %}
+                                    <div class="list-group-item">
+                                        <h6 class="mb-1">{{ producto.nombre }}</h6>
+                                        <small class="text-muted">
+                                            <strong>Precio:</strong> ${{ producto.precio }} • 
+                                            <strong>Stock:</strong> {{ producto.stock }}<br>
+                                            <strong>Proveedor:</strong> {{ producto.proveedor.nombre_empresa }}<br>
+                                            <span class="badge bg-secondary">{{ producto.get_tipo_producto_display }}</span>
+                                        </small>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center">El cliente no tiene productos de interés.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estadísticas del cliente -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">📊 Estadísticas del Cliente</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="p-3">
+                                            <h3 class="text-success">{{ cliente.servicios.count }}</h3>
+                                            <p class="mb-0">Servicios Contratados</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="p-3">
+                                            <h3 class="text-warning">{{ cliente.productos_interes.count }}</h3>
+                                            <p class="mb-0">Productos de Interés</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="p-3">
+                                            <h3 class="text-info">{{ cliente.fecha_registro|timesince }}</h3>
+                                            <p class="mb-0">Tiempo como Cliente</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'clientes_lista' %}" class="btn btn-secondary">⬅️ Volver a la lista</a>
+                    <a href="{% url 'cliente_editar' cliente.id_clientes %}" class="btn btn-warning">✏️ Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
